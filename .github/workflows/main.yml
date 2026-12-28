@@ -22,9 +22,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Grant execute permission & Build APK
+      - name: Create Debug Keystore & Build APK
         working-directory: ${{ env.ROOT_DIR }}
         run: |
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
           ./gradlew assembleDebug
       - name: Upload APK
@@ -32,3 +33,4 @@ jobs:
         with:
           name: ApnaPost-APK
           path: "**/app-debug.apk"
+          
